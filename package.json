@@ -1,0 +1,9 @@
+{
+  "name": "nearby-finder",
+  "version": "1.0.0",
+  "description": "Find nearby hospitals and ATMs using Google Maps.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

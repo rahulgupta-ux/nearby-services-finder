@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulsePath Nearby Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Smart City Navigation</p>
+          <h1>Find nearby hospitals and ATMs in seconds.</h1>
+          <p class="hero-text">
+            Use your live location to discover the closest essential places,
+            compare travel time and distance, and draw the fastest route on an
+            interactive Google Map.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-label">Live GPS</span>
+              <strong>Auto-detect</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Sort by</span>
+              <strong>Time + Distance</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Routes</span>
+              <strong>Turn-by-turn</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-panel">
+          <div class="panel-glow"></div>
+          <div class="panel-content">
+            <h2>Search Nearby</h2>
+            <label for="placeType">Choose what you need</label>
+            <select id="placeType">
+              <option value="hospital">Hospital</option>
+              <option value="atm">ATM</option>
+            </select>
+
+            <label for="travelMode">Travel mode</label>
+            <select id="travelMode">
+              <option value="DRIVING">Driving</option>
+              <option value="WALKING">Walking</option>
+              <option value="BICYCLING">Bicycling</option>
+              <option value="TRANSIT">Transit</option>
+            </select>
+
+            <button id="findPlacesBtn" class="primary-btn">
+              Find nearby places
+            </button>
+            <p id="statusMessage" class="status-message">
+              Waiting for your location permission.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="map-card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Interactive Map</p>
+              <h2>Your live route map</h2>
+            </div>
+            <div class="map-legend">
+              <span><i class="dot dot-user"></i>Your location</span>
+              <span><i class="dot dot-target"></i>Selected place</span>
+            </div>
+          </div>
+          <div id="map"></div>
+        </section>
+
+        <aside class="results-card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Sorted Results</p>
+              <h2 id="resultsTitle">Nearby places</h2>
+            </div>
+            <span id="resultsCount" class="results-count">0 places</span>
+          </div>
+          <div id="resultsList" class="results-list">
+            <div class="empty-state">
+              Enable location access, choose a category, and this list will show
+              the closest options with travel time.
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
